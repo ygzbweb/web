@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	 <!-- 访客统计代码 -->
+	<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3OHdbkP6kUXBhSGu",ck:"3OHdbkP6kUXBhSGu"})</script>
+    <title>杨之藏的教学资源库</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e0e0e0;
+            --card-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+            --hover-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+            --gradient: linear-gradient(135deg, #2c3e50, #3498db);
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: #ffd166;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #ffd166;
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #ffd166;
+            border-radius: 3px;
+        }
+        
+        /* 教师介绍区 */
+        .teacher-intro {
+            background-color: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .teacher-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--gradient);
+        }
+        
+        .teacher-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .teacher-details h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.8rem;
+        }
+        
+        .teacher-details .title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 20px;
+        }
+        
+        .teacher-details p {
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        /* 资源分类区 */
+        .section-title {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin: 40px 0 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        /* 卡片网格布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .card-header {
+            padding: 25px 25px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.7rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .card-content {
+            padding: 0 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-content ul {
+            list-style: none;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .card-content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .card-content li::before {
+            content: '•';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .card-content a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .card-content a:hover {
+            color: var(--secondary);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        /* 微信公众号区域 */
+        .wechat-section {
+            background-color: white;
+            border-radius: 16px;
+            padding: 45px;
+            margin: 50px 0;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wechat-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .wechat-title {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .wechat-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .wechat-qr {
+            width: 220px;
+            height: 220px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+        
+        .wechat-qr:hover {
+            transform: scale(1.03);
+        }
+        
+        .wechat-qr img {
+            max-width: 90%;
+            border-radius: 8px;
+        }
+        
+        .wechat-info {
+            max-width: 450px;
+            text-align: left;
+        }
+        
+        .wechat-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .wechat-info p {
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        
+        .wechat-info ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        
+        .wechat-info li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .wechat-info li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 颜色分类 */
+        .color-1 { background-color: #e74c3c; }
+        .color-2 { background-color: #3498db; }
+        .color-3 { background-color: #2ecc71; }
+        .color-4 { background-color: #9b59b6; }
+        .color-5 { background-color: #f39c12; }
+        .color-6 { background-color: #1abc9c; }
+        .color-7 { background-color: #d35400; }
+        .color-8 { background-color: #34495e; }
+        
+        /* 底部样式 */
+        footer {
+            background-color: #2c3e50;
+            padding: 40px 0 20px;
+            text-align: center;
+            color: #ccc;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-section i {
+            width: 20px;
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            padding-top: 25px;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .teacher-intro {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .wechat-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .wechat-info {
+                text-align: center;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>杨之藏教学资源库</span>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">杨</div>
+                    <div>
+                        <div>杨之藏</div>
+                        <div style="font-size: 0.8rem;">一个教育人</div>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">首页</a></li>
+                    <li><a href="#">教学资源</a></li>
+                    <li><a href="#">政策解读</a></li>
+                    <li><a href="#">教学视频</a></li>
+                    <li><a href="#">试题库</a></li>
+                    <li><a href="#">教学心得</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 教师介绍区 -->
+        <div class="teacher-intro">
+            <div class="teacher-avatar">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="teacher-details">
+                <h2>杨之藏老师</h2>
+                <div class="title">阅读|写作|实践</div>
+                <p>在不断地阅读和实践中提升自己。</p>
+                <p>教学理念：知行合一。</p>
+            </div>
+        </div>
+
+        <!-- 教学资源区 -->
+        <h2 class="section-title">教学资源库</h2>
+        <div class="card-grid">
+            <!-- 教学资源 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-1">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <div class="card-title">其他资源</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><a href="http://jyb.3vkj.vip/cbxt.html">智能抽背系统一</a></li>
+                        <li><a href="http://jyb.3vkj.vip/cbxt2.html">智能抽背系统二</a></li>
+                        <li><a href="http://jyb.3vkj.vip/20250814.html">立体空间观察工具</a></li>
+                        <li><a href="http://ygzbweb{$rthSuffix}/xlzxlx.html">心理咨询师练习系统</a></li>
+                        <li><a href="http://ygzbweb{$rthSuffix}/yqmjl.html">邀请码接力系统</a></li>
+                        <li><a href="http://ygzbweb{$rthSuffix}/yqmjldp.html">邀请码接力大屏查看</a></li>
+						<li><a href="http://ygzbweb{$rthSuffix}/cbxtgl.html">抽背系统2026</a></li>
+						<li><a href="http://ygzbweb{$rthSuffix}/cbxtdp.html">抽背数据大屏查看</a></li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
+                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 教学设计 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-2">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="card-title">高中政治必修2</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-1-1.html">高中政治必修2-1-1游戏化教学页面</a></li>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-1-2.html">高中政治必修2-1-2游戏化教学页面</a></li>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1.html">高中政治必修2-2-1游戏化教学页面</a></li>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1-1.html">高中政治必修2-2-1市场机制教学</a></li>
+                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
+                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
+                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 试题资源 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-3">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="card-title">试题资源</div>
+                </div>
+                <div class="card-content">
+                    <p>精选历年高考真题、模拟试题及单元测试题，附详细解析。</p>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
+                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 政策解读 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-4">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="card-title">政策解读</div>
+                </div>
+                <div class="card-content">
+                    <p>最新时事政策解读，帮助学生理解国家大政方针。</p>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
+                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 阅读</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 教学视频 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-5">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="card-title">教学视频</div>
+                </div>
+                <div class="card-content">
+                    <p>精选教学视频，包含重难点讲解和优质课实录。</p>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-play"></i> 观看</button>
+                        <button class="btn btn-outline"><i class="fas fa-list"></i> 目录</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 其它资源 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon color-6">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="card-title">其它资源</div>
+                </div>
+                <div class="card-content">
+                    <p>分享其它教学资源平台。</p>
+					 <ul>
+                        <li><a href="https://www.43600.com?aff=77138c25c3781290">教小盒：互动教学资源平台</a></li>
+                        <li><a href="https://host.retiehe.com/">热铁盒免费网页托管平台</a></li>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1.html">高中政治必修2-2-1游戏化教学页面</a></li>
+                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1-1.html">高中政治必修2-2-1市场机制教学</a></li>
+                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
+                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
+                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 阅读</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 微信公众号区域 -->
+        <div class="wechat-section">
+            <h2 class="wechat-title">关注微信公众号</h2>
+            <div class="wechat-content">
+                <div class="wechat-qr">
+                    <a href="http://89799242.qzone.qq.com/" target="_blank">
+                        <img src="https://pic.yupoo.com/ygzb/6c420b37/66a15ec0.jpg" alt="阳光之波公众号">
+                        <p>阳光之波微信公众号出品</p>
+                    </a>
+                </div>
+                <div class="wechat-info">
+                    <h3>阳光之波</h3>
+                    <p>通过微信公众号获取最新教学资源、政策解读和教学动态。</p>
+                    <p>定期推送：</p>
+                    <ul>
+                        <li>最新信息技术工具</li>
+                        <li>重要政策与时事解读</li>
+                        <li>教学随笔</li>
+                        <li>读书心得</li>
+                        <li>人生感受</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- 底部区域 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p><i class="fas fa-envelope"></i><a href="https://mp.weixin.qq.com/s/3nkazipNmDNqXHY40VUvBQ">点此留言</a></p>
+                    <p><i class="fas fa-phone"></i> 138-XXXX-XXXX</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <a href="#">教学资源</a>
+                    <a href="#">政策解读</a>
+                    <a href="#">试题库</a>
+                    <a href="#">教学视频</a>
+                </div>
+                <div class="footer-section">
+                    <h3>友情链接</h3>
+                    <a href="#">人民教育出版社</a>
+                    <a href="#">中国教育新闻网</a>
+                    <a href="#">思想政治课教学</a>
+                    <a href="#">国家中小学网络云平台</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 杨之藏的资源分享@<a href="#" target="_blank">阳光之波微信公众号版权所有</a> |2025年12月5日</p>
+				<!-- 访客查看代码 -->
+				<a target="_blank" title="51la网站统计" href="https://v6.51.la/land/3OHdbkP6kUXBhSGu"><img src="https://sdk.51.la/icon/1-1.png"></a>
+				
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有按钮添加点击效果
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    // 模拟下载/查看操作
+                    const cardTitle = this.closest('.card').querySelector('.card-title').textContent;
+                    alert(`您点击了"${cardTitle}"资源的操作按钮`);
+                });
+            });
+            
+            // 导航菜单激活效果
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
