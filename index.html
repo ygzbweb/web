@@ -1,815 +1,751 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	 <!-- 访客统计代码 -->
-	<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-<script>LA.init({id:"3OHdbkP6kUXBhSGu",ck:"3OHdbkP6kUXBhSGu"})</script>
-    <title>杨之藏的教学资源库</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-        }
-        
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #f8f9fa;
-            --text-dark: #2c3e50;
-            --text-light: #7f8c8d;
-            --border: #e0e0e0;
-            --card-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
-            --hover-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
-            --gradient: linear-gradient(135deg, #2c3e50, #3498db);
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* 头部样式 */
-        header {
-            background: var(--gradient);
-            color: white;
-            padding: 20px 0;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.6rem;
-            font-weight: 700;
-        }
-        
-        .logo i {
-            font-size: 2rem;
-            color: #ffd166;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 15px;
-            border-radius: 30px;
-            backdrop-filter: blur(5px);
-        }
-        
-        .avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background-color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-        
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            padding: 8px 0;
-            position: relative;
-            transition: all 0.3s;
-        }
-        
-        nav a:hover, nav a.active {
-            color: #ffd166;
-        }
-        
-        nav a.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background-color: #ffd166;
-            border-radius: 3px;
-        }
-        
-        /* 教师介绍区 */
-        .teacher-intro {
-            background-color: white;
-            border-radius: 16px;
-            padding: 35px;
-            margin: 30px 0;
-            box-shadow: var(--card-shadow);
-            display: flex;
-            gap: 30px;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .teacher-intro::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 8px;
-            height: 100%;
-            background: var(--gradient);
-        }
-        
-        .teacher-avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: var(--gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            flex-shrink: 0;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .teacher-details h2 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 1.8rem;
-        }
-        
-        .teacher-details .title {
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            display: inline-block;
-            padding: 5px 12px;
-            background-color: rgba(231, 76, 60, 0.1);
-            border-radius: 20px;
-        }
-        
-        .teacher-details p {
-            color: var(--text-light);
-            margin-bottom: 10px;
-        }
-        
-        /* 资源分类区 */
-        .section-title {
-            font-size: 1.9rem;
-            color: var(--primary);
-            margin: 40px 0 25px;
-            padding-bottom: 12px;
-            border-bottom: 3px solid var(--secondary);
-            display: inline-block;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 80px;
-            height: 3px;
-            background-color: var(--accent);
-        }
-        
-        /* 卡片网格布局 */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        
-        .card {
-            background-color: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.4s, box-shadow 0.4s;
-            position: relative;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--hover-shadow);
-        }
-        
-        .card-header {
-            padding: 25px 25px 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .card-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.7rem;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        
-        .card-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .card-content {
-            padding: 0 25px 25px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .card-content ul {
-            list-style: none;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-        
-        .card-content li {
-            margin-bottom: 8px;
-            position: relative;
-            padding-left: 20px;
-        }
-        
-        .card-content li::before {
-            content: '•';
-            color: var(--secondary);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-        
-        .card-content a {
-            color: var(--text-dark);
-            text-decoration: none;
-            transition: color 0.3s;
-            display: block;
-            padding: 5px 0;
-        }
-        
-        .card-content a:hover {
-            color: var(--secondary);
-        }
-        
-        .card-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: auto;
-        }
-        
-        .btn {
-            padding: 10px 18px;
-            border-radius: 8px;
-            border: none;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-        }
-        
-        .btn-primary {
-            background-color: var(--secondary);
-            color: white;
-            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
-        }
-        
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--secondary);
-            color: var(--secondary);
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        
-        .btn-outline:hover {
-            background-color: rgba(52, 152, 219, 0.1);
-        }
-        
-        /* 微信公众号区域 */
-        .wechat-section {
-            background-color: white;
-            border-radius: 16px;
-            padding: 45px;
-            margin: 50px 0;
-            box-shadow: var(--card-shadow);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .wechat-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--gradient);
-        }
-        
-        .wechat-title {
-            font-size: 1.9rem;
-            color: var(--primary);
-            margin-bottom: 25px;
-        }
-        
-        .wechat-content {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-        
-        .wechat-qr {
-            width: 220px;
-            height: 220px;
-            background-color: #f5f5f5;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-light);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
-            overflow: hidden;
-        }
-        
-        .wechat-qr:hover {
-            transform: scale(1.03);
-        }
-        
-        .wechat-qr img {
-            max-width: 90%;
-            border-radius: 8px;
-        }
-        
-        .wechat-info {
-            max-width: 450px;
-            text-align: left;
-        }
-        
-        .wechat-info h3 {
-            color: var(--primary);
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-        
-        .wechat-info p {
-            color: var(--text-light);
-            margin-bottom: 12px;
-        }
-        
-        .wechat-info ul {
-            list-style-type: none;
-            padding-left: 0;
-            margin-top: 15px;
-        }
-        
-        .wechat-info li {
-            margin-bottom: 8px;
-            position: relative;
-            padding-left: 25px;
-        }
-        
-        .wechat-info li::before {
-            content: '✓';
-            color: #27ae60;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-        
-        /* 颜色分类 */
-        .color-1 { background-color: #e74c3c; }
-        .color-2 { background-color: #3498db; }
-        .color-3 { background-color: #2ecc71; }
-        .color-4 { background-color: #9b59b6; }
-        .color-5 { background-color: #f39c12; }
-        .color-6 { background-color: #1abc9c; }
-        .color-7 { background-color: #d35400; }
-        .color-8 { background-color: #34495e; }
-        
-        /* 底部样式 */
-        footer {
-            background-color: #2c3e50;
-            padding: 40px 0 20px;
-            text-align: center;
-            color: #ccc;
-            margin-top: 60px;
-        }
-        
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-        
-        .footer-section {
-            flex: 1;
-            min-width: 220px;
-        }
-        
-        .footer-section h3 {
-            color: white;
-            margin-bottom: 20px;
-            font-size: 1.3rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .footer-section h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--secondary);
-        }
-        
-        .footer-section p, .footer-section a {
-            color: #bdc3c7;
-            margin-bottom: 10px;
-            display: block;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-section a:hover {
-            color: var(--secondary);
-        }
-        
-        .footer-section i {
-            width: 20px;
-            margin-right: 8px;
-            color: var(--secondary);
-        }
-        
-        .copyright {
-            padding-top: 25px;
-            border-top: 1px solid #34495e;
-            color: #95a5a6;
-            font-size: 0.9rem;
-        }
-        
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .header-top {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            .card-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .teacher-intro {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .wechat-content {
-                flex-direction: column;
-                gap: 30px;
-            }
-            
-            .wechat-info {
-                text-align: center;
-            }
-            
-            nav ul {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .footer-content {
-                flex-direction: column;
-                gap: 30px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教学资源导航</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f7fb;--bg-card:#ffffff;--bg-header:linear-gradient(135deg,#e8f0fe 0%,#d4e4f7 40%,#c9ddf2 100%);
+  --text:#2c3e50;--text-light:#6b7c93;--text-muted:#9aa8b8;
+  --blue:#4a7fc7;--blue-light:#e8f0fe;--blue-dark:#35608f;
+  --green:#48b05c;--green-light:#e9f7ec;
+  --orange:#e8853a;--orange-light:#fff3e6;
+  --teal:#2ba8a0;--teal-light:#e4f6f5;
+  --red:#e25555;--red-light:#fce8e8;
+  --shadow-sm:0 1px 3px rgba(44,62,80,.06),0 1px 2px rgba(44,62,80,.04);
+  --shadow-md:0 4px 16px rgba(44,62,80,.07),0 2px 6px rgba(44,62,80,.04);
+  --shadow-lg:0 12px 40px rgba(44,62,80,.1),0 4px 12px rgba(44,62,80,.05);
+  --radius:14px;--radius-sm:10px;--radius-xs:7px;
+  --font-display:'Noto Serif SC',serif;--font-body:'Noto Sans SC',sans-serif;
+  --transition:0.3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+/* === HEADER === */
+.site-header{
+  background:var(--bg-header);position:relative;overflow:hidden;
+  padding:3.5rem 2rem 3rem;text-align:center;
+  border-bottom:1px solid rgba(74,127,199,.1);
+}
+.site-header::before{
+  content:'';position:absolute;top:-60%;right:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(74,127,199,.08) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.site-header::after{
+  content:'';position:absolute;bottom:-40%;left:-5%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(72,176,92,.06) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.header-inner{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.site-title{
+  font-family:var(--font-display);font-size:2.2rem;font-weight:700;
+  color:var(--blue-dark);letter-spacing:0.04em;margin-bottom:0.3rem;
+}
+.site-title span{color:var(--blue)}
+.site-subtitle{font-size:.95rem;color:var(--text-light);font-weight:300;letter-spacing:0.02em}
+.header-deco{
+  display:flex;gap:6px;justify-content:center;margin-top:1rem;
+}
+.header-deco i{width:6px;height:6px;border-radius:50%;opacity:.5}
+.header-deco i:nth-child(1){background:var(--blue)}
+.header-deco i:nth-child(2){background:var(--green)}
+.header-deco i:nth-child(3){background:var(--orange)}
+.header-deco i:nth-child(4){background:var(--teal)}
+
+/* === TOOLBAR === */
+.toolbar{
+  max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 0;
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+}
+.search-box{
+  flex:1;min-width:220px;max-width:400px;position:relative;
+}
+.search-box input{
+  width:100%;padding:0.65rem 1rem 0.65rem 2.6rem;
+  border:1.5px solid #dce4ef;border-radius:var(--radius-sm);
+  background:var(--bg-card);font-size:.88rem;color:var(--text);
+  font-family:var(--font-body);outline:none;transition:var(--transition);
+}
+.search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,127,199,.1)}
+.search-box input::placeholder{color:var(--text-muted)}
+.search-box svg{
+  position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--text-muted);pointer-events:none;
+}
+.toolbar-actions{display:flex;gap:0.6rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.1rem;
+  border:none;border-radius:var(--radius-xs);font-size:.85rem;font-weight:500;
+  font-family:var(--font-body);cursor:pointer;transition:var(--transition);
+  text-decoration:none;line-height:1;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-ghost{background:transparent;color:var(--text-light);border:1.5px solid #dce4ef}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.btn-ghost.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#c94444}
+.btn-sm{padding:0.45rem 0.8rem;font-size:.8rem}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* === TABS === */
+.tabs-bar{
+  max-width:1100px;margin:0 auto;padding:1.2rem 1.5rem 0;
+  display:flex;flex-wrap:wrap;gap:0.5rem;
+}
+.tab{
+  padding:0.5rem 1.1rem;border-radius:var(--radius-sm);
+  font-size:.84rem;font-weight:500;cursor:pointer;
+  border:1.5px solid transparent;background:var(--bg-card);
+  color:var(--text-light);transition:var(--transition);
+  display:inline-flex;align-items:center;gap:0.35rem;
+  box-shadow:var(--shadow-sm);user-select:none;
+}
+.tab:hover{border-color:#dce4ef;color:var(--text)}
+.tab.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light);font-weight:600}
+.tab .tab-count{
+  font-size:.72rem;background:rgba(0,0,0,.06);padding:1px 6px;
+  border-radius:10px;font-weight:600;margin-left:2px;
+}
+.tab.active .tab-count{background:rgba(74,127,199,.15)}
+.tab-icon{font-size:1rem;line-height:1}
+
+/* === GRID === */
+.main-content{max-width:1100px;margin:0 auto;padding:1.5rem}
+.resource-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:1.1rem;
+}
+
+/* === CARD === */
+.card{
+  background:var(--bg-card);border-radius:var(--radius);
+  border:1.5px solid #e8edf4;padding:1.4rem;
+  transition:var(--transition);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  animation:cardIn .4s ease both;
+}
+.card:hover{
+  border-color:rgba(74,127,199,.2);
+  box-shadow:var(--shadow-md);transform:translateY(-3px);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-cat-stripe{
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.card[data-cat="教学视频"] .card-cat-stripe{background:var(--orange)}
+.card[data-cat="课件"] .card-cat-stripe{background:var(--green)}
+.card[data-cat="在线工具"] .card-cat-stripe{background:var(--teal)}
+.card[data-cat="学习网站"] .card-cat-stripe{background:var(--blue)}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.card-title{font-size:1rem;font-weight:600;color:var(--text);line-height:1.4;flex:1}
+.card-badge{
+  font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:20px;
+  white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+.card[data-cat="教学视频"] .card-badge{background:var(--orange-light);color:var(--orange)}
+.card[data-cat="课件"] .card-badge{background:var(--green-light);color:var(--green)}
+.card[data-cat="在线工具"] .card-badge{background:var(--teal-light);color:var(--teal)}
+.card[data-cat="学习网站"] .card-badge{background:var(--blue-light);color:var(--blue)}
+.card-desc{font-size:.84rem;color:var(--text-light);line-height:1.55;flex:1;margin-bottom:1rem}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto}
+.card-link{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  font-size:.82rem;font-weight:500;color:var(--blue);text-decoration:none;
+  transition:var(--transition);
+}
+.card-link:hover{color:var(--blue-dark);gap:0.5rem}
+.card-link svg{width:14px;height:14px}
+.card-actions{display:flex;gap:0.3rem;opacity:0;transition:var(--transition)}
+.card:hover .card-actions,.admin-mode .card-actions{opacity:1}
+.card-actions button{
+  width:28px;height:28px;border-radius:6px;border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:var(--transition);background:transparent;
+}
+.card-actions button svg{width:14px;height:14px}
+.card-actions .edit-btn{color:var(--blue)}
+.card-actions .edit-btn:hover{background:var(--blue-light)}
+.card-actions .del-btn{color:var(--red)}
+.card-actions .del-btn:hover{background:var(--red-light)}
+
+/* === EMPTY STATE === */
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:4rem 2rem;
+}
+.empty-state svg{width:64px;height:64px;color:var(--text-muted);margin-bottom:1rem;opacity:.4}
+.empty-state p{color:var(--text-muted);font-size:.9rem}
+
+/* === MODAL === */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(44,62,80,.35);backdrop-filter:blur(4px);
+  z-index:1000;display:none;align-items:center;justify-content:center;
+  padding:1rem;animation:fadeIn .2s ease;
+}
+.modal-overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--bg-card);border-radius:var(--radius);
+  width:100%;max-width:480px;box-shadow:var(--shadow-lg);
+  animation:modalIn .25s ease;overflow:hidden;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.modal-head{
+  padding:1.3rem 1.5rem;border-bottom:1px solid #e8edf4;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--text)}
+.modal-close{
+  width:32px;height:32px;border-radius:8px;border:none;background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);transition:var(--transition);
+}
+.modal-close:hover{background:#f0f2f5;color:var(--text)}
+.modal-close svg{width:18px;height:18px}
+.modal-body{padding:1.5rem}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:.82rem;font-weight:500;color:var(--text-light);margin-bottom:0.35rem}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:0.6rem 0.9rem;border:1.5px solid #dce4ef;
+  border-radius:var(--radius-xs);font-size:.88rem;color:var(--text);
+  font-family:var(--font-body);outline:none;transition:var(--transition);
+  background:var(--bg-card);
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,127,199,.1);
+}
+.form-group textarea{resize:vertical;min-height:80px}
+.modal-foot{
+  padding:1rem 1.5rem;border-top:1px solid #e8edf4;
+  display:flex;gap:0.6rem;justify-content:flex-end;
+}
+
+/* === CONFIRM DIALOG === */
+.confirm-body{text-align:center;padding:1rem 0}
+.confirm-body svg{width:48px;height:48px;color:var(--red);margin-bottom:.8rem}
+.confirm-body p{color:var(--text-light);font-size:.9rem}
+.confirm-body strong{color:var(--text)}
+
+/* === TOAST === */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:2000;display:flex;flex-direction:column;gap:.5rem}
+.toast{
+  padding:0.7rem 1.2rem;border-radius:var(--radius-xs);
+  background:var(--bg-card);box-shadow:var(--shadow-lg);
+  font-size:.85rem;color:var(--text);display:flex;align-items:center;gap:.5rem;
+  animation:toastIn .3s ease;border-left:3px solid var(--blue);
+}
+.toast.success{border-left-color:var(--green)}
+.toast.error{border-left-color:var(--red)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* === LOADING === */
+.loading{
+  grid-column:1/-1;text-align:center;padding:3rem;
+}
+.spinner{
+  width:32px;height:32px;border:3px solid #e8edf4;border-top-color:var(--blue);
+  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 1rem;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .site-header{padding:2.5rem 1.2rem 2rem}
+  .site-title{font-size:1.7rem}
+  .toolbar{padding:1rem 1rem 0;flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+  .toolbar-actions{justify-content:flex-end}
+  .tabs-bar{padding:1rem 1rem 0}
+  .main-content{padding:1rem}
+  .resource-grid{grid-template-columns:1fr}
+  .modal{max-width:100%;margin:1rem}
+}
+@media(max-width:480px){
+  .site-title{font-size:1.4rem}
+  .tab{padding:.4rem .8rem;font-size:.78rem}
+}
+
+/* === SETUP BANNER === */
+.setup-banner{
+  max-width:1100px;margin:1rem auto 0;padding:0 1.5rem;
+}
+.setup-banner-inner{
+  background:#fffbe6;border:1.5px solid #ffe58f;border-radius:var(--radius-sm);
+  padding:1rem 1.2rem;font-size:.84rem;color:#8a6d3b;display:none;
+}
+.setup-banner-inner code{
+  background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.8rem;
+}
+.setup-banner-inner.show{display:block}
+
+/* === FOOTER === */
+.site-footer{
+  text-align:center;padding:2.5rem 1.5rem 2rem;margin-top:2rem;
+  border-top:1px solid #e8edf4;background:linear-gradient(180deg,transparent,rgba(232,240,254,.3));
+}
+.footer-text{
+  font-size:.88rem;color:var(--text-light);font-weight:400;letter-spacing:.02em;
+}
+.footer-qrcode{
+  margin-top:1rem;
+}
+.footer-qrcode img{
+  width:140px;height:140px;border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);border:1.5px solid #e8edf4;
+}
+</style>
 </head>
 <body>
-    <!-- 头部区域 -->
-    <header>
-        <div class="container">
-            <div class="header-top">
-                <div class="logo">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>杨之藏教学资源库</span>
-                </div>
-                <div class="user-info">
-                    <div class="avatar">杨</div>
-                    <div>
-                        <div>杨之藏</div>
-                        <div style="font-size: 0.8rem;">一个教育人</div>
-                    </div>
-                </div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#" class="active">首页</a></li>
-                    <li><a href="#">教学资源</a></li>
-                    <li><a href="#">政策解读</a></li>
-                    <li><a href="#">教学视频</a></li>
-                    <li><a href="#">试题库</a></li>
-                    <li><a href="#">教学心得</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">教学<span>资源</span>导航</h1>
+    <p class="site-subtitle">整合优质互联网教学资源，让学习触手可及</p>
+    <div class="header-deco"><i></i><i></i><i></i><i></i></div>
+  </div>
+</header>
 
-    <div class="container">
-        <!-- 教师介绍区 -->
-        <div class="teacher-intro">
-            <div class="teacher-avatar">
-                <i class="fas fa-user-tie"></i>
-            </div>
-            <div class="teacher-details">
-                <h2>杨之藏老师</h2>
-                <div class="title">阅读|写作|实践</div>
-                <p>在不断地阅读和实践中提升自己。</p>
-                <p>教学理念：知行合一。</p>
-            </div>
-        </div>
+<!-- SETUP BANNER -->
+<div class="setup-banner">
+  <div class="setup-banner-inner" id="setupBanner">
+    ⚠ 数据库表尚未创建或无法连接。请在 Supabase SQL Editor 中执行建表语句，详见页面源码注释。
+  </div>
+</div>
 
-        <!-- 教学资源区 -->
-        <h2 class="section-title">教学资源库</h2>
-        <div class="card-grid">
-            <!-- 教学资源 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-1">
-                        <i class="fas fa-file-powerpoint"></i>
-                    </div>
-                    <div class="card-title">其他资源</div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li><a href="http://jyb.3vkj.vip/cbxt.html">智能抽背系统一</a></li>
-                        <li><a href="http://jyb.3vkj.vip/cbxt2.html">智能抽背系统二</a></li>
-                        <li><a href="http://jyb.3vkj.vip/20250814.html">立体空间观察工具</a></li>
-                        <li><a href="http://ygzbweb{$rthSuffix}/xlzxlx.html">心理咨询师练习系统</a></li>
-                        <li><a href="http://ygzbweb{$rthSuffix}/yqmjl.html">邀请码接力系统</a></li>
-                        <li><a href="http://ygzbweb{$rthSuffix}/yqmjldp.html">邀请码接力大屏查看</a></li>
-						<li><a href="http://ygzbweb{$rthSuffix}/cbxtgl.html">抽背系统2026</a></li>
-						<li><a href="http://ygzbweb{$rthSuffix}/cbxtdp.html">抽背数据大屏查看</a></li>
-                    </ul>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
-                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
-                    </div>
-                </div>
-            </div>
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-box">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+    <input type="text" id="searchInput" placeholder="搜索资源名称或描述…">
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn btn-ghost" id="adminToggle" title="管理模式">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>管理</span>
+    </button>
+    <button class="btn btn-primary" id="addBtn" style="display:none">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      添加资源
+    </button>
+  </div>
+</div>
 
-            <!-- 教学设计 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-2">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                    <div class="card-title">高中政治必修2</div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-1-1.html">高中政治必修2-1-1游戏化教学页面</a></li>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-1-2.html">高中政治必修2-1-2游戏化教学页面</a></li>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1.html">高中政治必修2-2-1游戏化教学页面</a></li>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1-1.html">高中政治必修2-2-1市场机制教学</a></li>
-                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
-                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
-                    </ul>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
-                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
-                    </div>
-                </div>
-            </div>
+<!-- TABS -->
+<div class="tabs-bar" id="tabsBar">
+  <div class="tab active" data-cat="全部"><span class="tab-icon">📋</span>全部<span class="tab-count" id="countAll">0</span></div>
+  <div class="tab" data-cat="教学视频"><span class="tab-icon">🎬</span>教学视频<span class="tab-count" id="count教学视频">0</span></div>
+  <div class="tab" data-cat="课件"><span class="tab-icon">📖</span>课件<span class="tab-count" id="count课件">0</span></div>
+  <div class="tab" data-cat="在线工具"><span class="tab-icon">🔧</span>在线工具<span class="tab-count" id="count在线工具">0</span></div>
+  <div class="tab" data-cat="学习网站"><span class="tab-icon">🌐</span>学习网站<span class="tab-count" id="count学习网站">0</span></div>
+</div>
 
-            <!-- 试题资源 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-3">
-                        <i class="fas fa-edit"></i>
-                    </div>
-                    <div class="card-title">试题资源</div>
-                </div>
-                <div class="card-content">
-                    <p>精选历年高考真题、模拟试题及单元测试题，附详细解析。</p>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
-                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 预览</button>
-                    </div>
-                </div>
-            </div>
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <div class="resource-grid" id="resourceGrid">
+    <div class="loading"><div class="spinner"></div><p style="color:var(--text-muted);font-size:.85rem">正在加载资源…</p></div>
+  </div>
+</main>
 
-            <!-- 政策解读 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-4">
-                        <i class="fas fa-newspaper"></i>
-                    </div>
-                    <div class="card-title">政策解读</div>
-                </div>
-                <div class="card-content">
-                    <p>最新时事政策解读，帮助学生理解国家大政方针。</p>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
-                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 阅读</button>
-                    </div>
-                </div>
-            </div>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p style="margin-bottom:.6rem"><a href="https://mulerun.com/invitation/6QYC4C643EBC" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:.92rem;text-decoration:none;transition:var(--transition)" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">我也要制作</a></p>
+  <p class="footer-text">杨之藏@阳光之波微信公众号（ID:ygzbweb1）</p>
+  <div class="footer-qrcode">
+    <img src="qrcode.jpg" alt="阳光之波微信公众号二维码">
+  </div>
+</footer>
 
-            <!-- 教学视频 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-5">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <div class="card-title">教学视频</div>
-                </div>
-                <div class="card-content">
-                    <p>精选教学视频，包含重难点讲解和优质课实录。</p>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-play"></i> 观看</button>
-                        <button class="btn btn-outline"><i class="fas fa-list"></i> 目录</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 其它资源 -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon color-6">
-                        <i class="fas fa-book-reader"></i>
-                    </div>
-                    <div class="card-title">其它资源</div>
-                </div>
-                <div class="card-content">
-                    <p>分享其它教学资源平台。</p>
-					 <ul>
-                        <li><a href="https://www.43600.com?aff=77138c25c3781290">教小盒：互动教学资源平台</a></li>
-                        <li><a href="https://host.retiehe.com/">热铁盒免费网页托管平台</a></li>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1.html">高中政治必修2-2-1游戏化教学页面</a></li>
-                        <li><a href="https://ygzbweb{$rthSuffix}/2-2-1-1.html">高中政治必修2-2-1市场机制教学</a></li>
-                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
-                        <li><a href="#">高中政治必修2-1-2游戏化教学页面</a></li>
-                    </ul>
-                    <div class="card-actions">
-                        <button class="btn btn-primary"><i class="fas fa-download"></i> 下载</button>
-                        <button class="btn btn-outline"><i class="fas fa-eye"></i> 阅读</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 微信公众号区域 -->
-        <div class="wechat-section">
-            <h2 class="wechat-title">关注微信公众号</h2>
-            <div class="wechat-content">
-                <div class="wechat-qr">
-                    <a href="http://89799242.qzone.qq.com/" target="_blank">
-                        <img src="https://pic.yupoo.com/ygzb/6c420b37/66a15ec0.jpg" alt="阳光之波公众号">
-                        <p>阳光之波微信公众号出品</p>
-                    </a>
-                </div>
-                <div class="wechat-info">
-                    <h3>阳光之波</h3>
-                    <p>通过微信公众号获取最新教学资源、政策解读和教学动态。</p>
-                    <p>定期推送：</p>
-                    <ul>
-                        <li>最新信息技术工具</li>
-                        <li>重要政策与时事解读</li>
-                        <li>教学随笔</li>
-                        <li>读书心得</li>
-                        <li>人生感受</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="formTitle">添加资源</h3>
+      <button class="modal-close" onclick="closeModal('formModal')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
-   
-    <!-- 底部区域 -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>联系方式</h3>
-                    <p><i class="fas fa-envelope"></i><a href="https://mp.weixin.qq.com/s/3nkazipNmDNqXHY40VUvBQ">点此留言</a></p>
-                    <p><i class="fas fa-phone"></i> 138-XXXX-XXXX</p>
-                </div>
-                <div class="footer-section">
-                    <h3>快速链接</h3>
-                    <a href="#">教学资源</a>
-                    <a href="#">政策解读</a>
-                    <a href="#">试题库</a>
-                    <a href="#">教学视频</a>
-                </div>
-                <div class="footer-section">
-                    <h3>友情链接</h3>
-                    <a href="#">人民教育出版社</a>
-                    <a href="#">中国教育新闻网</a>
-                    <a href="#">思想政治课教学</a>
-                    <a href="#">国家中小学网络云平台</a>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>© 2023 杨之藏的资源分享@<a href="#" target="_blank">阳光之波微信公众号版权所有</a> |2025年12月5日</p>
-				<!-- 访客查看代码 -->
-				<a target="_blank" title="51la网站统计" href="https://v6.51.la/land/3OHdbkP6kUXBhSGu"><img src="https://sdk.51.la/icon/1-1.png"></a>
-				
-            </div>
-        </div>
-    </footer>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label>资源名称</label>
+        <input type="text" id="resTitle" placeholder="例：Khan Academy 可汗学院">
+      </div>
+      <div class="form-group">
+        <label>链接地址</label>
+        <input type="url" id="resUrl" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>资源分类</label>
+        <select id="resCat">
+          <option value="教学视频">教学视频</option>
+          <option value="课件">课件</option>
+          <option value="在线工具">在线工具</option>
+          <option value="学习网站">学习网站</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>简要描述</label>
+        <textarea id="resDesc" placeholder="简单介绍这个资源的用途…"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('formModal')">取消</button>
+      <button class="btn btn-primary" id="saveBtn">保存</button>
+    </div>
+  </div>
+</div>
 
-    <script>
-        // 简单的交互效果
-        document.addEventListener('DOMContentLoaded', function() {
-            // 为所有按钮添加点击效果
-            const buttons = document.querySelectorAll('.btn');
-            buttons.forEach(button => {
-                button.addEventListener('click', function() {
-                    this.style.transform = 'scale(0.98)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 150);
-                    
-                    // 模拟下载/查看操作
-                    const cardTitle = this.closest('.card').querySelector('.card-title').textContent;
-                    alert(`您点击了"${cardTitle}"资源的操作按钮`);
-                });
-            });
-            
-            // 导航菜单激活效果
-            const navLinks = document.querySelectorAll('nav a');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-        });
-    </script>
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head">
+      <h3>确认删除</h3>
+      <button class="modal-close" onclick="closeModal('deleteModal')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-body">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        <p>确定要删除 <strong id="deleteName"></strong> 吗？</p>
+        <p style="margin-top:.3rem;font-size:.82rem">此操作不可撤销</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('deleteModal')">取消</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head">
+      <h3>管理员验证</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:1.2rem">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:40px;height:40px;color:var(--blue);margin-bottom:.5rem"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+        <p style="font-size:.88rem;color:var(--text-light)">请输入管理密码以进入管理模式</p>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <input type="password" id="adminPwd" placeholder="请输入管理密码" autocomplete="off">
+      </div>
+      <p id="pwdError" style="color:var(--red);font-size:.8rem;margin-top:.5rem;display:none">密码错误，请重试</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('loginModal')">取消</button>
+      <button class="btn btn-primary" id="loginBtn">验证登录</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+<script>
+/*
+  ============================================
+  SUPABASE 建表 SQL（请在 Supabase SQL Editor 中执行）:
+
+  CREATE TABLE IF NOT EXISTS resources (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    description TEXT DEFAULT '',
+    category TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT now()
+  );
+
+  ALTER TABLE resources ENABLE ROW LEVEL SECURITY;
+  CREATE POLICY "Allow all" ON resources FOR ALL USING (true) WITH CHECK (true);
+  ============================================
+*/
+
+// ===== Supabase REST API 封装 =====
+const API_BASE = 'https://wyvudksxljeuwtimhxzt.supabase.co/rest/v1';
+const API_KEY  = 'sb_publishable_8ubVMJOtXizyGsKhpBMcjg_-sY-l2PD';
+const HEADERS  = {
+  'apikey': API_KEY,
+  'Authorization': 'Bearer ' + API_KEY,
+  'Content-Type': 'application/json',
+  'Prefer': 'return=representation'
+};
+
+const db = {
+  async select() {
+    const res = await fetch(API_BASE + '/resources?select=*&order=created_at.desc', { headers: HEADERS });
+    if (!res.ok) throw new Error('查询失败: ' + res.status);
+    return res.json();
+  },
+  async insert(row) {
+    const res = await fetch(API_BASE + '/resources', { method: 'POST', headers: HEADERS, body: JSON.stringify(row) });
+    if (!res.ok) throw new Error('添加失败: ' + res.status);
+    return res.json();
+  },
+  async update(id, row) {
+    const res = await fetch(API_BASE + '/resources?id=eq.' + id, { method: 'PATCH', headers: HEADERS, body: JSON.stringify(row) });
+    if (!res.ok) throw new Error('更新失败: ' + res.status);
+    return res.json();
+  },
+  async delete(id) {
+    const res = await fetch(API_BASE + '/resources?id=eq.' + id, { method: 'DELETE', headers: HEADERS });
+    if (!res.ok) throw new Error('删除失败: ' + res.status);
+  }
+};
+
+// ===== State =====
+let allResources = [];
+let currentCat = '全部';
+let searchQuery = '';
+let adminMode = false;
+let deleteTargetId = null;
+
+// ===== DOM refs =====
+const grid = document.getElementById('resourceGrid');
+const searchInput = document.getElementById('searchInput');
+const tabsBar = document.getElementById('tabsBar');
+const adminToggle = document.getElementById('adminToggle');
+const addBtn = document.getElementById('addBtn');
+const saveBtn = document.getElementById('saveBtn');
+const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+// ===== INIT =====
+async function init() {
+  try {
+    allResources = await db.select();
+    render();
+  } catch (e) {
+    console.error(e);
+    document.getElementById('setupBanner').classList.add('show');
+    grid.innerHTML = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z"/></svg><p>无法连接数据库，请检查配置</p></div>';
+  }
+}
+
+// ===== RENDER =====
+function render() {
+  const filtered = allResources.filter(r => {
+    const catMatch = currentCat === '全部' || r.category === currentCat;
+    const q = searchQuery.toLowerCase();
+    const searchMatch = !q || r.title.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q);
+    return catMatch && searchMatch;
+  });
+
+  document.getElementById('countAll').textContent = allResources.length;
+  ['教学视频','课件','在线工具','学习网站'].forEach(c => {
+    const el = document.getElementById('count' + c);
+    if (el) el.textContent = allResources.filter(r => r.category === c).length;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg><p>' + (searchQuery ? '没有找到匹配的资源' : '暂无资源，请先添加') + '</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((r, i) => {
+    const t = esc(r.title);
+    return '<div class="card" data-cat="' + r.category + '" style="animation-delay:' + (i*0.04) + 's">' +
+      '<div class="card-cat-stripe"></div>' +
+      '<div class="card-header"><div class="card-title">' + t + '</div><span class="card-badge">' + r.category + '</span></div>' +
+      '<div class="card-desc">' + esc(r.description || '暂无描述') + '</div>' +
+      '<div class="card-footer">' +
+        '<a class="card-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">访问链接 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-4.5-6h6m0 0v6m0-6L9.75 14.25"/></svg></a>' +
+        '<div class="card-actions">' +
+          '<button class="edit-btn" title="编辑" onclick="openEdit(' + r.id + ')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></button>' +
+          '<button class="del-btn" title="删除" onclick="openDelete(' + r.id + ',\'' + t.replace(/'/g,"\\'") + '\')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg></button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// ===== TABS =====
+tabsBar.addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  tabsBar.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  currentCat = tab.dataset.cat;
+  render();
+});
+
+// ===== SEARCH =====
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchQuery = searchInput.value.trim(); render(); }, 200);
+});
+
+// ===== ADMIN TOGGLE =====
+const ADMIN_HASH = 'e19d737a';  // 简单哈希校验
+function simpleHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return (h >>> 0).toString(16);
+}
+
+adminToggle.addEventListener('click', () => {
+  if (adminMode) {
+    // 退出管理模式
+    adminMode = false;
+    document.body.classList.remove('admin-mode');
+    adminToggle.classList.remove('active');
+    addBtn.style.display = 'none';
+    adminToggle.querySelector('span').textContent = '管理';
+    toast('已退出管理模式', 'success');
+    render();
+  } else {
+    // 弹出密码验证
+    document.getElementById('adminPwd').value = '';
+    document.getElementById('pwdError').style.display = 'none';
+    openModal('loginModal');
+    setTimeout(() => document.getElementById('adminPwd').focus(), 100);
+  }
+});
+
+// 登录验证
+document.getElementById('loginBtn').addEventListener('click', verifyAdmin);
+document.getElementById('adminPwd').addEventListener('keydown', e => {
+  if (e.key === 'Enter') verifyAdmin();
+  document.getElementById('pwdError').style.display = 'none';
+});
+
+function verifyAdmin() {
+  const pwd = document.getElementById('adminPwd').value;
+  if (simpleHash(pwd) === ADMIN_HASH) {
+    adminMode = true;
+    document.body.classList.add('admin-mode');
+    adminToggle.classList.add('active');
+    addBtn.style.display = 'inline-flex';
+    adminToggle.querySelector('span').textContent = '退出管理';
+    closeModal('loginModal');
+    toast('验证成功，已进入管理模式', 'success');
+    render();
+  } else {
+    document.getElementById('pwdError').style.display = 'block';
+    document.getElementById('adminPwd').value = '';
+    document.getElementById('adminPwd').focus();
+  }
+}
+
+// ===== MODAL HELPERS =====
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
+});
+
+// ===== ADD =====
+addBtn.addEventListener('click', () => {
+  document.getElementById('formTitle').textContent = '添加资源';
+  document.getElementById('editId').value = '';
+  document.getElementById('resTitle').value = '';
+  document.getElementById('resUrl').value = '';
+  document.getElementById('resCat').value = '教学视频';
+  document.getElementById('resDesc').value = '';
+  openModal('formModal');
+});
+
+// ===== EDIT =====
+function openEdit(id) {
+  const r = allResources.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('formTitle').textContent = '编辑资源';
+  document.getElementById('editId').value = r.id;
+  document.getElementById('resTitle').value = r.title;
+  document.getElementById('resUrl').value = r.url;
+  document.getElementById('resCat').value = r.category;
+  document.getElementById('resDesc').value = r.description || '';
+  openModal('formModal');
+}
+
+// ===== SAVE =====
+saveBtn.addEventListener('click', async () => {
+  const title = document.getElementById('resTitle').value.trim();
+  const url = document.getElementById('resUrl').value.trim();
+  const category = document.getElementById('resCat').value;
+  const description = document.getElementById('resDesc').value.trim();
+  const editId = document.getElementById('editId').value;
+
+  if (!title || !url) { toast('请填写名称和链接', 'error'); return; }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = '保存中…';
+
+  try {
+    if (editId) {
+      const updated = await db.update(Number(editId), { title, url, category, description });
+      const idx = allResources.findIndex(x => x.id === Number(editId));
+      if (idx > -1 && updated[0]) Object.assign(allResources[idx], updated[0]);
+      toast('资源已更新', 'success');
+    } else {
+      const created = await db.insert({ title, url, category, description });
+      if (created && created[0]) allResources.unshift(created[0]);
+      toast('资源已添加', 'success');
+    }
+    closeModal('formModal');
+    render();
+  } catch (e) {
+    console.error(e);
+    toast('操作失败: ' + e.message, 'error');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = '保存';
+  }
+});
+
+// ===== DELETE =====
+function openDelete(id, name) {
+  deleteTargetId = id;
+  document.getElementById('deleteName').textContent = name;
+  openModal('deleteModal');
+}
+
+confirmDeleteBtn.addEventListener('click', async () => {
+  if (!deleteTargetId) return;
+  confirmDeleteBtn.disabled = true;
+  confirmDeleteBtn.textContent = '删除中…';
+  try {
+    await db.delete(deleteTargetId);
+    allResources = allResources.filter(r => r.id !== deleteTargetId);
+    toast('已删除', 'success');
+    closeModal('deleteModal');
+    render();
+  } catch (e) {
+    toast('删除失败: ' + e.message, 'error');
+  } finally {
+    deleteTargetId = null;
+    confirmDeleteBtn.disabled = false;
+    confirmDeleteBtn.textContent = '删除';
+  }
+});
+
+// ===== TOAST =====
+function toast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; setTimeout(() => el.remove(), 300); }, 2500);
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+  }
+});
+
+// GO
+init();
+</script>
 </body>
 </html>
